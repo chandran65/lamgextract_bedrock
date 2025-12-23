@@ -61,6 +61,7 @@ def extract(
     prompt_validation_strict: bool = False,
     show_progress: bool = True,
     tokenizer: tokenizer_lib.Tokenizer | None = None,
+    **kwargs,
 ) -> list[data.AnnotatedDocument] | data.AnnotatedDocument:
   """Extracts structured information from text.
 
@@ -273,6 +274,7 @@ def extract(
       language_model_params.pop("gemini_schema", None)
 
     base_lm_kwargs.update(language_model_params or {})
+    base_lm_kwargs.update(kwargs)
     filtered_kwargs = {k: v for k, v in base_lm_kwargs.items() if v is not None}
 
     config = factory.ModelConfig(

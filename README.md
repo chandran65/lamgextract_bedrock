@@ -262,6 +262,7 @@ result = lx.extract(
     prompt_description="Extract information...",
     examples=[...],
     model_id="gemini-2.5-flash",
+ 
     api_key="your-api-key-here"  # Only use this for testing/development
 )
 ```
@@ -351,11 +352,13 @@ LangExtract supports Amazon Bedrock models through the `boto3` library.
 1. **Install Bedrock support**:
 
     ```bash
-    pip install boto3
+    pip install "langextract[bedrock]"
     ```
 
+    *Alternatively, you can just install `boto3`: `pip install boto3`.*
+
 2. **Model Access**: Ensure the models you intend to use are enabled in your [AWS Bedrock Console](https://console.aws.amazon.com/bedrock/home) (note that access is region-specific).
-3. **Authentication**: LangExtract uses standard AWS authentication. It will automatically pick up credentials from your environment (IAM roles, `~/.aws/credentials`, or environment variables).
+3. **Authentication**: LangExtract uses standard AWS authentication via `boto3`. It will automatically pick up credentials from your environment (IAM roles, `~/.aws/credentials`, or environment variables).
 
 ### SageMaker & AWS Environments
 
@@ -374,11 +377,16 @@ result = lx.extract(
     prompt_description="Extract project and year.",
     examples=examples,
     model_id=model_id,
-    region_name="us-east-1"
+    
+    # Direct AWS parameters (forwarded to Bedrock client)
+    region_name="us-east-1",
+    aws_profile="my-profile" # Optional
 )
 ```
 
 **Note on Model IDs**: Bedrock supports both base model IDs (e.g., `anthropic.claude-3-sonnet-20240229-v1:0`) and [Cross-Region Inference Profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) (e.g., `us.anthropic.claude-3-5-sonnet-20240620-v1:0`). Both formats are supported.
+
+For a complete working example, see [examples/bedrock_demo.py](examples/bedrock_demo.py).
 
 ## More Examples
 

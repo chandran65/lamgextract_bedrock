@@ -36,6 +36,7 @@ class BedrockProviderTest(absltest.TestCase):
     )
     self.assertEqual(model.model_id, 'anthropic.claude-3-sonnet-20240229-v1:0')
     self.mock_boto3.assert_called_once_with(
+        profile_name=None,
         aws_access_key_id='test-key',
         aws_secret_access_key='test-secret',
         aws_session_token=None,

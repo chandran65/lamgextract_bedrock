@@ -18,6 +18,8 @@ These tests are skipped if API keys are not available in the environment.
 They should run in CI after all other tests pass.
 """
 
+from __future__ import annotations
+
 import functools
 import json
 import os
